@@ -1,0 +1,29 @@
+[theme]
+primaryColor = "#6B4C9A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F2F6"
+textColor = "#262730"
+font = "sans serif"
+
+[client]
+showErrorDetails = true
+toolbarMode = "developer"
+logLevel = "info"
+
+[logger]
+level = "info"
+
+[server]
+port = 8501
+headless = true
+runOnSave = true
+enableXsrfProtection = true
+
+[ui]
+hideTopBar = false
+hideFooter = false
+densityMetric = "default"
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
