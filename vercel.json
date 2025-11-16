@@ -2,17 +2,38 @@
   "buildCommand": "pip install -r requirements.txt && python scripts/init_db.py",
   "outputDirectory": ".",
   "env": {
-    "OPENAI_API_KEY": "@OPENAI_API_KEY"
+    "OPENAI_API_KEY": "@OPENAI_API_KEY",
+    "DATABASE_PATH": "@DATABASE_PATH",
+    "COMPANY_NAME": "@COMPANY_NAME",
+    "CURRENCY": "@CURRENCY"
   },
   "functions": {
     "api/**/*.py": {
-      "runtime": "python3.9"
+      "runtime": "python3.9",
+      "maxDuration": 60
     }
   },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
       "destination": "/app/dashboard.py"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/backup",
+      "schedule": "0 0 * * *"
     }
   ]
 }
